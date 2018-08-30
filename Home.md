@@ -9,6 +9,118 @@
 
 > [Learn how to integrate with React Synergy modules](#TODO)
 
+###### Example Module Markup
+
+```html
+<div class="accordion">
+    <div class="accordion_panel">
+        <div class="accordion_title">foo</div>
+        <div class="accordion_content">bar</div>
+    </div>
+    <div class="accordion_panel-active">
+        <div class="accordion_title">fizz</div>
+        <div class="accordion_content">buzz</div>
+    </div>
+</div>
+```
+
+###### Style the root module
+
+```jsx
+document.querySelectorAll('.accordion').forEach(element => {
+    polymorph(element, {
+        'position': 'relative'
+    });
+});
+```
+
+###### Style `panel` components
+
+```jsx
+document.querySelectorAll('.accordion').forEach(element => {
+    polymorph(element, {
+        panel: {
+            'display': 'block'
+        }
+    });
+});
+```
+
+###### Style `panel` components with `active` modifier
+
+```jsx
+document.querySelectorAll('.accordion').forEach(element => {
+    polymorph(element, {
+        panel: {
+            'display': 'none',
+
+            'modifier(active)': {
+                'display': 'block'
+            }
+        }
+    }
+});
+```
+
+###### Using `sQuery`
+
+> [Learn more about sQuery](https://github.com/One-Nexus/sQuery/wiki)
+
+```jsx
+sQuery('accordion', element => {
+    polymorph(element, {
+        panel: panel => ({
+            'display': panel.modifier('active') ? 'block' : 'none'
+        })
+    }
+});
+```
+
+###### Style `title` components when parent `panel` component has `active` modifier
+
+```jsx
+document.querySelectorAll('.accordion').forEach(element => {
+    polymorph(element, {
+        panel: {
+            'modifier(active)': {
+                title: {
+                    'color': 'red'
+                }
+            }
+        },
+        title: {
+            'color': 'blue'
+        }
+    }
+});
+```
+
+###### Alternatively
+
+```jsx
+document.querySelectorAll('.accordion').forEach(element => {
+    polymorph(element, {
+        title: title => ({
+            'color': title.closest('.accordion_panel-active') ? 'red' : 'blue'
+        })
+    }
+});
+```
+
+###### Using sQuery
+
+> [Learn more about sQuery](https://github.com/One-Nexus/sQuery/wiki)
+
+```jsx
+sQuery('accordion', element => {
+    polymorph(element, {
+        title: title => ({
+            'color': sQuery(title).parent('panel').hasModifier('active') ? 'red' : 'blue'
+        })
+    }
+});
+```
+
 ## Installation & Setup
 
 @TODO
@@ -58,60 +170,10 @@ polymorph(element, styles, config, globals, parentElement);
 
 ### Styles
 
-###### Example Module Markup
-
-```html
-<div class="accordion">
-    <div class="accordion_panel">
-        <div class="accordion_title">foo</div>
-        <div class="accordion_content">bar</div>
-    </div>
-    <div class="accordion_panel-active">
-        <div class="accordion_title">fizz</div>
-        <div class="accordion_content">buzz</div>
-    </div>
-</div>
-```
-
-###### Style the root module
-
-```jsx
-{
-    'position': 'relative'
-}
-```
-
-###### Style `panel` Components
-
-```jsx
-{
-    panel: {
-        'display': 'block'
-    }
-}
-```
-
-###### Style `panel` Components with `active` Modifier
-
-```jsx
-{
-    panel: {
-        modifier('active') {
-            'display': 'block'
-        }
-    }
-}
-```
-
-###### Alternatively
-
-```jsx
-{
-    panel: panel => ({
-        'display': panel.modifier('active') ? 'block' : null
-    })
-}
-```
+* [Style Root Module](#TODO)
+* [Style Components](#TODO)
+* [Style Sub-Components](#TODO)
+* [Conditional Styles](#TODO)
 
 ### Config
 
