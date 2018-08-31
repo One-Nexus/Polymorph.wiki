@@ -1,4 +1,4 @@
-> Style DOM elements that follow the Synergy naming convention using JavaScript
+> Style DOM elements that follow the Synergy naming convention (including BEM) using JavaScript
 
 * [Overview](#overview)
 * [Installation & Setup](#TODO)
@@ -52,12 +52,24 @@ document.querySelectorAll('.accordion').forEach(element => {
 document.querySelectorAll('.accordion').forEach(element => {
     polymorph(element, {
         panel: {
-            'display': 'none',
+            'color': 'white',
 
             'modifier(active)': {
-                'display': 'block'
+                'color': 'blue'
             }
         }
+    }
+});
+```
+
+###### Alternatively
+
+```jsx
+document.querySelectorAll('.accordion').forEach(element => {
+    polymorph(element, {
+        panel: panel => ({
+            'color': panel.matches('.accordion_panel-active') ? 'blue' : 'white'
+        })
     }
 });
 ```
@@ -128,7 +140,7 @@ sQuery('accordion', element => {
 ## polymorph()
 
 ```jsx
-polymorph(element, styles, config, globals, parentElement);
+polymorph(element, styles, config, globals, parentElement)
 ```
 
 <table class="table">
@@ -170,10 +182,58 @@ polymorph(element, styles, config, globals, parentElement);
 
 ### Styles
 
+* [`styles` as Object](#TODO)
+* [`styles` as Function](#TODO)
 * [Style Root Module](#TODO)
 * [Style Components](#TODO)
 * [Style Sub-Components](#TODO)
 * [Conditional Styles](#TODO)
+
+#### `styles` as Object
+
+```jsx
+polymorph(element, {
+    'display': 'block',
+    'position': 'relative',
+    
+    'modifier(hidden)': {
+        'display': 'none'
+    },
+
+    someComponent: {
+        'color': 'red',
+        'font-size': '24px'
+    },
+
+    anotherComponent: component => ({
+        'color': someCondition(component) ? 'blue' : 'black',
+        'font-size': '12px'
+    })
+});
+```
+
+#### `styles` as Function
+
+```jsx
+styles(element, config, globals)
+```
+
+```jsx
+polymorph(element, (element, config, globals) => {
+    'display': element.matches('[class*="-hidden"]') ? 'none' : 'block',
+    'position': 'relative',
+    
+    someComponent: {
+        'color': config.colorPrimary,
+        'font-size': config.sizePrimary
+    },
+
+    anotherComponent: component => ({
+        'color': globals.someCondition(component) ? 'blue' : 'black',
+        'font-size': config.sizeSecondary
+    })
+});
+```
 
 ### Config
 
