@@ -160,7 +160,7 @@ polymorph(element, styles, config, globals, parentElement)
         </tr>
         <tr>
             <td><a href="#styles"><code>styles</code></a></td>
-            <td><code>(Object|Array)</code></td>
+            <td><code>(Object|Function)</code></td>
             <td>The style rules to apply to <code>element</code></td>
         </tr>
         <tr>
@@ -217,22 +217,20 @@ polymorph(element, {
 });
 ```
 
-#### `styles` as Array
+#### `styles` as Function
 
-You can pass the `styles` parameter as an Array that follows a specific signature, allowing you to pass configuration and add more flexibility.
+You can pass the `styles` parameter as a Function that follows a specific signature, allowing you to pass configuration and add more flexibility.
 
-###### Expected Signature 
+###### Expected Signature
 
 ```jsx
-[styles(element, config, globals), config, globals]
+styles(element, config, globals)
 ```
 
+> [`config`](#TODO) and [`globals`](#TODO) refer to the optional parameters passed to the `polymorph()` call
+
 ```jsx
-[
-    Function (HTMLElement, Object, Object) => (Array.<Object>|Object), 
-    Object, 
-    Object
-]
+Function (HTMLElement, Object, Object) => (Array.<Object>|Object)
 ```
 
 ###### Example
@@ -244,7 +242,7 @@ const config = {
     sizeSecondary: '12px'
 }
 
-polymorph(element, [(element, config, globals) => ({
+polymorph(element, (element, config, globals) => ({
     'display': element.matches('[class*="-hidden"]') ? 'none' : 'block',
     'position': 'relative',
     
