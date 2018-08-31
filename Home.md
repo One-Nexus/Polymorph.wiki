@@ -4,6 +4,7 @@
 * [Installation & Setup](#TODO)
 * [polymorph()](#synergy-query)
 * [API](#api)
+* [Use With sQuery](#TODO)
 
 ## Overview
 
@@ -187,6 +188,7 @@ polymorph(element, styles, config, globals, parentElement)
 * [Style Root Module](#TODO)
 * [Style Components](#TODO)
 * [Style Sub-Components](#TODO)
+* [Style Elements with Applied Modifiers](#TODO)
 * [Conditional Styles](#TODO)
 
 #### `styles` as Object
@@ -258,6 +260,244 @@ polymorph(element, [(element, config, globals) => ({
     })
 }), config, window.UI);
 ```
+
+#### Style Root Module
+
+To style the root module (the DOM element matched by `element`), pass any valid CSS property and value to an Object:
+
+```html
+<div class="accordion" id="alpha"></div>
+```
+
+```jsx
+polymorph(document.getElementById('alpha'), {
+    'color': 'red'
+});
+```
+
+###### Result
+
+```html
+<div id="alpha" style="color: red;"></div>
+```
+
+#### Style Components
+
+> [Learn more](#TODO) about Components
+
+To style a component, pass your desired CSS properties to an Object assigned to a key which corresponds to the Component name:
+
+```html
+<div class="accordion" id="alpha">
+    <div class="accordion_panel"></div>
+    <div class="accordion_panel"></div>
+</div>
+```
+
+```jsx
+polymorph(document.getElementById('alpha'), {
+    panel: {
+        'color': 'blue'
+    }
+});
+```
+
+###### Result
+
+```html
+<div class="accordion" id="alpha">
+    <div class="accordion_panel" style="color: blue;"></div>
+    <div class="accordion_panel" style="color: blue;"></div>
+</div>
+```
+
+You can access the Component's DOM node by passing a Function instead of an Object:
+
+```html
+<div class="accordion" id="alpha">
+    <div class="accordion_panel"></div>
+    <div class="accordion_panel-active"></div>
+</div>
+```
+
+```jsx
+polymorph(document.getElementById('alpha'), {
+    panel: panel => {
+        const color = panel.matches('[class*="-active"]') ? 'red' : 'blue';
+
+        return {
+            'color': color
+        }
+    }
+});
+```
+
+###### Shorter Syntax + sQuery
+
+```jsx
+polymorph(document.getElementById('alpha'), {
+    panel: panel => ({
+        'color': panel.modifier('active') ? 'red' : 'blue'
+    })
+});
+```
+
+###### Result
+
+```html
+<div class="accordion" id="alpha">
+    <div class="accordion_panel" style="color: blue;"></div>
+    <div class="accordion_panel-active" style="color: red;"></div>
+</div>
+```
+
+#### Style Sub-Components
+
+> Where possible, it is recommended to avoid using Sub-Components and stick to regular Components
+
+```html
+<div class="header" id="alpha">
+    <ul class="header_navigation">
+        <li class="header_navigation_item">...</li>
+        <li class="header_navigation_item">...</li>
+    </ul>
+</div>
+```
+
+```jsx
+polymorph(document.getElementById('alpha'), {
+    navigation: {
+        'sub-component(item)': {
+            'color': 'blue'
+        }
+    }
+});
+```
+
+...or if you are confident about not having naming conflicts:
+
+```jsx
+polymorph(document.getElementById('alpha'), {
+    navigation: {
+        item: {
+            'color': 'blue'
+        }
+    }
+});
+```
+
+###### Result
+
+```html
+<div class="header" id="alpha">
+    <ul class="header_navigation">
+        <li class="header_navigation_item" style="color: blue;">...</li>
+        <li class="header_navigation_item" style="color: blue;">...</li>
+    </ul>
+</div>
+```
+
+An alternative approach using [sQuery](#TODO) could be:
+
+```jsx
+polymorph(document.getElementById('alpha'), {
+    navigation: navigation => {
+        navigation.getSubComponents('item).forEach(item => polymorph(item, {
+            'color': 'blue'
+        }));
+
+        return {
+            // navigation component styles
+        }
+    }
+});
+```
+
+#### Style Elements with Applied Modifiers
+
+* [Style a Module with Applied Modifiers](#TODO)
+* [Style a Component with Applied Modifiers](#TODO)
+
+##### Style a Module with Applied Modifiers
+
+```html
+<div class="button-large-round-active" id="alpha"></div>
+```
+
+```jsx
+polymorph(document.getElementById('alpha'), {
+    'background': 'grey',
+    'font-size': '14px',
+
+    'modifier(large)': {
+        'font-size': '24px'
+    },
+    'modifier(round)': {
+        'border-radius': '4px'
+    },
+    'modifier(active)': {
+        'background-color': 'green'
+    },
+});
+```
+
+###### Alternatively 
+
+```jsx
+polymorph(document.getElementById('alpha'), element => ({
+    'background': element.matches('[class*="-active"]') ? 'green' : 'grey',
+    'font-size': element.matches('[class*="-large"]') ? '24px' : '14px',
+    'border-radius': element.matches('[class*="-round"]') ? '4px' : null
+}));
+```
+
+###### Using sQuery
+
+> [Learn more about sQuery](#TODO)
+
+```jsx
+polymorph(document.getElementById('alpha'), element => ({
+    'background': element.modifier('active') ? 'green' : 'grey',
+    'font-size': element.modifier('large') ? '24px' : '14px',
+    'border-radius': element.modifier('round') ? '4px' : null
+}));
+```
+
+###### Result
+
+```html
+<div class="button-large-round-active" id="alpha" style="background-color: green; font-size: 24px; border-radius: 4px;"></div>
+```
+
+###### Targeting All Buttons
+
+```html
+<div class="button"></div>
+<div class="button-large-round-active"></div>
+<div class="button-active"></div>
+```
+
+```jsx
+sQuery('button', button => {
+    polymorph(button, element => ({
+        'background': element.modifier('active') ? 'green' : 'grey',
+        'font-size': element.modifier('large') ? '24px' : '14px',
+        'border-radius': element.modifier('round') ? '4px' : null
+    }));
+});
+```
+
+###### Result
+
+```html
+<div class="button" style="background: grey; font-size: 14px;"></div>
+<div class="button-large-round-active" id="alpha" style="background: green; font-size: 24px; border-radius: 4px;"></div>
+<div class="button-active" style="background: green; font-size: 14px;"></div>
+```
+
+##### Style a Component with Applied Modifiers
+
+#### Conditional Styles
 
 ### Config
 
