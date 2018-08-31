@@ -720,4 +720,30 @@ element.addEventListener('elementdidrepaint', event => {
 
 ## Use With sQuery
 
-@TODO
+> [sQuery](https://github.com/One-Nexus/sQuery) is a JavaScript library for interacting with DOM elements that follow the Synergy naming convention
+
+sQuery is perfect for interacting with `Polymorph`, and isn't included by default to keep bundle size down (as it isn't strictly required for functionality).
+
+Once installed, you can use sQuery to style your modules and components much more easily using the [provided API](https://github.com/One-Nexus/sQuery/wiki#api).
+
+###### Without sQuery
+
+```jsx
+document.querySelectorAll('.accordion').forEach(element => {
+    polymorph(element, {
+        title: title => ({
+            'color': title.closest('.accordion_panel-active') ? 'red' : 'blue'
+        })
+    }
+});
+```
+
+###### With sQuery
+
+```jsx
+sQuery('accordion', element => polymorph(element, {
+    title: title => ({
+        'color': sQuery(title).parent('panel').hasModifier('active') ? 'red' : 'blue'
+    })
+}));
+```
