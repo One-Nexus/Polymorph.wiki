@@ -159,7 +159,7 @@ polymorph(element, styles, config, globals, parentElement)
         </tr>
         <tr>
             <td><a href="#styles"><code>styles</code></a></td>
-            <td><code>(Object|Function)</code></td>
+            <td><code>(Object|Array)</code></td>
             <td>The style rules to apply to <code>element</code></td>
         </tr>
         <tr>
@@ -191,6 +191,10 @@ polymorph(element, styles, config, globals, parentElement)
 
 #### `styles` as Object
 
+For basic styling of modules and components you can pass an Object containing your desired stylistic properties.
+
+###### Example
+
 ```jsx
 polymorph(element, {
     'display': 'block',
@@ -206,20 +210,40 @@ polymorph(element, {
     },
 
     anotherComponent: component => ({
-        'color': someCondition(component) ? 'blue' : 'black',
+        'color': window.UI.someUtility(component) ? 'blue' : 'black',
         'font-size': '12px'
     })
 });
 ```
 
-#### `styles` as Function
+#### `styles` as Array
+
+You can pass the `styles` parameter as an Array that follows a specific signature, allowing you to pass configuration and add more flexibility.
+
+###### Expected Signature 
 
 ```jsx
-styles(element, config, globals)
+[styles(element, config, globals), config, globals]
 ```
 
 ```jsx
-polymorph(element, (element, config, globals) => {
+[
+    Function (HTMLElement, Object, Object) => (Array.<Object>|Object), 
+    Object, 
+    Object
+]
+```
+
+###### Example
+
+```jsx
+const config = {
+    colorPrimary: 'red',
+    sizePrimary: '24px',
+    sizeSecondary: '12px'
+}
+
+polymorph(element, [(element, config, globals) => ({
     'display': element.matches('[class*="-hidden"]') ? 'none' : 'block',
     'position': 'relative',
     
@@ -229,14 +253,77 @@ polymorph(element, (element, config, globals) => {
     },
 
     anotherComponent: component => ({
-        'color': globals.someCondition(component) ? 'blue' : 'black',
+        'color': globals.someUtility(component) ? 'blue' : 'black',
         'font-size': config.sizeSecondary
     })
-});
+}), config, window.UI);
 ```
 
 ### Config
 
+[Pass a configuration Object to your styles](#expected-signature), allowing you to separate potentially configurable properties from your source code.
+
+###### Example
+
+```jsx
+const config = {
+    colorPrimary: 'red',
+    sizePrimary: '24px',
+    sizeSecondary: '12px'
+}
+
+polymorph(element, [(element, config) => ({
+    'display': element.matches('[class*="-hidden"]') ? 'none' : 'block',
+    'position': 'relative',
+    
+    someComponent: {
+        'color': config.colorPrimary,
+        'font-size': config.sizePrimary
+    }
+}), config);
+```
+
 ### Globals
 
+[Pass a global Object to your styles](#expected-signature), allowing you to share common tools and utilities.
+
+###### Example
+
+```jsx
+window.UI.someUtility = element => {...};
+
+polymorph(element, [(element, config, globals) => ({
+    'display': element.matches('[class*="-hidden"]') ? 'none' : 'block',
+    'position': 'relative',
+
+    someComponent: component => ({
+        'color': globals.someUtility(component) ? 'blue' : 'black',
+        'font-size': '12px'
+    })
+}),{}, window.UI);
+```
+
 ### ParentElement
+
+> Utilising this parameter is not recommended, it only exists for internal use
+
+If `element` is not the root Module DOM element (for example, it is a Component or Sub-Component), then you must pass the parent element's DOM node as this parameter.
+
+###### Example
+
+```html
+<div class="accordion" id="alpha">
+    <div class="accordion_panel">
+        <div class="accordion_title" id="beta">foo</div>
+        <div class="accordion_content">bar</div>
+    </div>
+    <div class="accordion_panel-active">
+        <div class="accordion_title">fizz</div>
+        <div class="accordion_content">buzz</div>
+    </div>
+</div>
+```
+
+```jsx
+polymorph(document.getElementById('beta'), styles, config, globals, document.getElementById('beta'))
+```
