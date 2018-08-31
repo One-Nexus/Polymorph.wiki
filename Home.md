@@ -190,6 +190,7 @@ polymorph(element, styles, config, globals, parentElement)
 * [Style Components](#style-components)
 * [Style Sub-Components](#style-sub-components)
 * [Style Elements with Applied Modifiers](#style-elements-with-applied-modifiers)
+* [Style Keywords](#style-keywords)
 
 #### `styles` as Object
 
@@ -538,6 +539,36 @@ polymorph(document.getElementById('alpha'), {
 });
 ```
 
+#### Style Keywords
+
+* [Component/Sub-Component name](#TODO)
+* [`modifier(${modifierName})`](#TODO)
+* [`:hover`](#TODO)
+
+##### Component/Sub-Component Name
+
+...as documented by the [Style Components](#style-components) and [Style Sub-Components](#style-sub-components) sections.
+
+##### `modifier(${modifierName})`
+
+...as document by the [Style Elements With Applied Modifiers](#style-elements-with-applied-modifiers) section.
+
+##### `:hover`
+
+> Apply style properties when the element or a child component/sub-component is hovered
+
+```jsx
+polymorph(element, {
+    someComponent: {
+        'color': 'red',
+        
+        ':hover': {
+            'color': 'blue'
+        }
+    }
+});
+```
+
 ### Config
 
 [Pass a configuration Object to your styles](#expected-signature), allowing you to separate potentially configurable properties from your source code.
@@ -613,13 +644,78 @@ polymorph(document.getElementById('beta'), styles, config, globals, document.get
 
 ### .repaint()
 
+> Repaint the module by re-applying the style rules
+
+```jsx
+element.repaint()
+```
+
+> This method is attached directly to the DOM element
+
+This is useful for updating the styles after an event that modifiers the DOM, such as a click event which adds an `active` modifier to an element. In order to repaint the element, you should call the `repaint()` method in the same place you call the event handler.
+
+###### Example
+
+```html
+<div class="accordion" id="alpha">
+    <div class="accordion_panel">
+        <div class="accordion_title">foo</div>
+        <div class="accordion_content">bar</div>
+    </div>
+    <div class="accordion_panel">
+        <div class="accordion_title">fizz</div>
+        <div class="accordion_content">buzz</div>
+    </div>
+</div>
+```
+
+```jsx
+polymorph(document.getElementById('alpha'), {
+    panel: {
+        'background': 'red';
+
+        'modifier(active)': {
+            'background': 'blue'
+        }
+    }
+});
+
+// `#alpha` element now has a `repaint()` method
+```
+
+```jsx
+document.querySelectorAll('.accordion_title').forEach(title => {
+    title.addEventListener('click', event => {
+        // do event handling...
+        event.target.closest('.accordion_panel').classList.add('.accordion_panel-active');
+        ...
+
+        // repaint the element
+        document.getElementById('alpha').repaint();
+        // or: event.target.closest('.accordion').repaint();
+    });
+});
+```
+
 ## Events
 
 * [stylesdidmount](#stylesdidmount)
-* [moduledidrepaint](#moduledidrepaint)
+* [elementdidrepaint](#elementdidrepaint)
 
-### `stylesdidmount`
+### stylesdidmount
 
-### `moduledidrepaint`
+```js
+element.addEventListener('stylesdidmount', event => {
+    // do something after element's styles are initially painted
+});
+```
+
+### elementdidrepaint
+
+```js
+element.addEventListener('elementdidrepaint', event => {
+    // do something after element has repainted
+});
+```
 
 ## Use With sQuery
