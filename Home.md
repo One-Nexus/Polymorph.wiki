@@ -635,7 +635,7 @@ If `element` is not the root Module DOM element (for example, it is a Component 
 ```
 
 ```jsx
-polymorph(document.getElementById('beta'), styles, config, globals, document.getElementById('beta'))
+polymorph(document.getElementById('beta'), styles, config, globals, document.getElementById('alpha'))
 ```
 
 ## API
