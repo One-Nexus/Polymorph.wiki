@@ -582,7 +582,7 @@ const config = {
     sizeSecondary: '12px'
 }
 
-polymorph(element, [(element, config) => ({
+polymorph(element, (element, config) => ({
     'display': element.matches('[class*="-hidden"]') ? 'none' : 'block',
     'position': 'relative',
     
@@ -602,7 +602,7 @@ polymorph(element, [(element, config) => ({
 ```jsx
 window.UI.someUtility = element => {...};
 
-polymorph(element, [(element, config, globals) => ({
+polymorph(element, (element, config, globals) => ({
     'display': element.matches('[class*="-hidden"]') ? 'none' : 'block',
     'position': 'relative',
 
@@ -610,7 +610,7 @@ polymorph(element, [(element, config, globals) => ({
         'color': globals.someUtility(component) ? 'blue' : 'black',
         'font-size': '12px'
     })
-}),{}, window.UI);
+}), {}, window.UI);
 ```
 
 ### ParentElement
@@ -719,3 +719,5 @@ element.addEventListener('elementdidrepaint', event => {
 ```
 
 ## Use With sQuery
+
+@TODO
