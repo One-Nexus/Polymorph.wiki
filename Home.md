@@ -1,10 +1,11 @@
 > Style DOM elements that follow the Synergy naming convention (including BEM) using JavaScript
 
 * [Overview](#overview)
-* [Installation & Setup](#TODO)
-* [polymorph()](#synergy-query)
+* [Installation & Setup](#installation--setup)
+* [polymorph()](#polymorph)
 * [API](#api)
-* [Use With sQuery](#TODO)
+* [Events](#Events)
+* [Use With sQuery](#use-with-squery)
 
 ## Overview
 
@@ -183,12 +184,12 @@ polymorph(element, styles, config, globals, parentElement)
 
 ### Styles
 
-* [`styles` as Object](#TODO)
-* [`styles` as Function](#TODO)
-* [Style Root Module](#TODO)
-* [Style Components](#TODO)
-* [Style Sub-Components](#TODO)
-* [Style Elements with Applied Modifiers](#TODO)
+* [`styles` as Object](#styles-as-object)
+* [`styles` as Function](#styles-as-function)
+* [Style Root Module](#style-root-module)
+* [Style Components](#style-components)
+* [Style Sub-Components](#style-sub-components)
+* [Style Elements with Applied Modifiers](#style-elements-with-applied-modifiers)
 
 #### `styles` as Object
 
@@ -223,7 +224,7 @@ You can pass the `styles` parameter as a Function that follows a specific signat
 
 ###### Expected Signature
 
-> [`config`](#TODO) and [`globals`](#TODO) refer to the optional parameters passed to the `polymorph()` call
+> [`config`](#config) and [`globals`](#globals) refer to the optional parameters passed to the `polymorph()` call
 
 ```jsx
 styles(element, config, globals)
@@ -412,8 +413,8 @@ polymorph(document.getElementById('alpha'), {
 
 #### Style Elements with Applied Modifiers
 
-* [Style a Module with Applied Modifiers](#TODO)
-* [Style a Component with Applied Modifiers](#TODO)
+* [Style a Module with Applied Modifiers](#style-a-module-with-applied-modifiers)
+* [Style a Component with Applied Modifiers](#style-a-component-with-applied-modifiers)
 
 ##### Style a Module with Applied Modifiers
 
@@ -605,3 +606,20 @@ If `element` is not the root Module DOM element (for example, it is a Component 
 ```jsx
 polymorph(document.getElementById('beta'), styles, config, globals, document.getElementById('beta'))
 ```
+
+## API
+
+* [.repaint()](#repaint)
+
+### .repaint()
+
+## Events
+
+* [stylesdidmount](#stylesdidmount)
+* [moduledidrepaint](#moduledidrepaint)
+
+### `stylesdidmount`
+
+### `moduledidrepaint`
+
+## Use With sQuery
