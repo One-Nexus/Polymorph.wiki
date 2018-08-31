@@ -189,7 +189,6 @@ polymorph(element, styles, config, globals, parentElement)
 * [Style Components](#TODO)
 * [Style Sub-Components](#TODO)
 * [Style Elements with Applied Modifiers](#TODO)
-* [Conditional Styles](#TODO)
 
 #### `styles` as Object
 
@@ -402,7 +401,7 @@ An alternative approach using [sQuery](#TODO) could be:
 ```jsx
 polymorph(document.getElementById('alpha'), {
     navigation: navigation => {
-        navigation.getSubComponents('item).forEach(item => polymorph(item, {
+        navigation.getSubComponents('item').forEach(item => polymorph(item, {
             'color': 'blue'
         }));
 
@@ -497,7 +496,48 @@ sQuery('button', button => {
 
 ##### Style a Component with Applied Modifiers
 
-#### Conditional Styles
+###### Example
+
+```html
+<div class="accordion" id="alpha">
+    <div class="accordion_panel"></div>
+    <div class="accordion_panel-active"></div>
+</div>
+```
+
+```jsx
+polymorph(document.getElementById('alpha'), {
+    panel: {
+        'color': 'blue',
+
+        'modifier(active)': {
+            'color': 'red
+        }
+    }
+});
+```
+
+###### Alternatively
+
+```jsx
+polymorph(document.getElementById('alpha'), {
+    panel: panel => ({
+        'color': panel.matches('[class*="-active"]') ? 'red' : 'blue'
+    })
+});
+```
+
+###### Using sQuery
+
+> [Learn More about sQuery](#TODO)
+
+```jsx
+polymorph(document.getElementById('alpha'), {
+    panel: panel => ({
+        'color': panel.modifier('active') ? 'red' : 'blue'
+    })
+});
+```
 
 ### Config
 
