@@ -223,11 +223,11 @@ You can pass the `styles` parameter as a Function that follows a specific signat
 
 ###### Expected Signature
 
+> [`config`](#TODO) and [`globals`](#TODO) refer to the optional parameters passed to the `polymorph()` call
+
 ```jsx
 styles(element, config, globals)
 ```
-
-> [`config`](#TODO) and [`globals`](#TODO) refer to the optional parameters passed to the `polymorph()` call
 
 ```jsx
 Function (HTMLElement, Object, Object) => (Array.<Object>|Object)
