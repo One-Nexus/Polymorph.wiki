@@ -129,7 +129,7 @@ document.querySelectorAll('.accordion').forEach(element => {
 sQuery('accordion', element => {
     polymorph(element, {
         title: title => ({
-            'color': sQuery(title).parent('panel').hasModifier('active') ? 'red' : 'blue'
+            'color': sQuery(title).parent('panel').is('active') ? 'red' : 'blue'
         })
     }
 });
