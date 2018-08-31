@@ -743,7 +743,7 @@ document.querySelectorAll('.accordion').forEach(element => {
 ```jsx
 sQuery('accordion', element => polymorph(element, {
     title: title => ({
-        'color': sQuery(title).parent('panel').modifier('active') ? 'red' : 'blue'
+        'color': sQuery(title).parent('panel').is('active') ? 'red' : 'blue'
     })
 }));
 ```
