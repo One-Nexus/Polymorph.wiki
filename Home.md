@@ -1,4 +1,4 @@
-> Style DOM elements that follow the Synergy naming convention ([including BEM](#TODO)) using JavaScript
+> Style DOM elements that follow the Synergy naming convention ([including BEM](#use-with-bem)) using JavaScript
 
 * [Overview](#overview)
 * [Installation & Setup](#installation--setup)
