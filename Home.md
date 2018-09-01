@@ -1,4 +1,4 @@
-> Style DOM elements that follow the Synergy naming convention (including BEM) using JavaScript
+> Style DOM elements that follow the Synergy naming convention ([including BEM](#TODO)) using JavaScript
 
 * [Overview](#overview)
 * [Installation & Setup](#installation--setup)
@@ -137,7 +137,87 @@ sQuery('accordion', element => {
 
 ## Installation & Setup
 
-@TODO
+* [Installation](#installation)
+* [Setup](#setup)
+
+### Installation
+
+```
+npm install --save @onenexus/polymorph
+```
+
+### Setup
+
+* [Import `polymorph`](#TODO)
+* [Synergy Options](#TODO)
+* [Use with BEM](#TODO)
+
+#### Import `polymorph`
+
+```jsx
+import 'polymorph' from 'polymorph';
+
+polymorph(document.getElementById('someElement'), someConfigurationObject);
+```
+
+#### Synergy Options
+
+The One-Nexus tools which work with DOM elements following the Synergy naming convention all attempt to share the same configuration by looking for a `window.Synergy` object. This object and the configuration values can be set manually, or by calling the `polymorph.init()` method (if you use other One-Nexus tools, this object may already exist).
+
+##### polymorph.init()
+
+```js
+polymorph.init({ componentGlue, modifierGlue })
+```
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Param</th>
+            <th>Type</th>
+            <th>Default</th>
+            <th>Info</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>componentGlue</code></td>
+            <td><code>String</code></td>
+            <td><code>'_'</code></td>
+            <td>The glue to join components to modules, and sub-components to components</td>
+        </tr>
+        <tr>
+            <td><code>modifierGlue</code></td>
+            <td><code>String</code></td>
+            <td><code>'-'</code></td>
+            <td>The glue go join modifiers to modules/components/sub-components</td>
+        </tr>
+    </tbody>
+</table>
+
+###### Example to Work With BEM Syntax
+
+```js
+polymorph.init({ componentGlue: '__', modifierGlue: '--' })
+```
+
+###### Equivalent To
+
+> Assuming `window.Synergy` did not previously exist
+
+```js
+window.Synergy = { componentGlue: '__', modifierGlue: '--' };
+```
+
+#### Use with BEM
+
+Setup Polymorph to work with DOM elements that use BEM syntax by calling the `init` method with the appropriate options:
+
+> In BEM, a `module` would be a `block` and a `component` would be an `element`
+
+```js
+polymorph.init({ componentGlue: '__', modifierGlue: '--' })
+```
 
 ## polymorph()
 
