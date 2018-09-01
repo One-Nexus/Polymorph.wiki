@@ -84,7 +84,7 @@ document.querySelectorAll('.accordion').forEach(element => {
 sQuery('accordion', element => {
     polymorph(element, {
         panel: panel => ({
-            'display': panel.modifier('active') ? 'block' : 'none'
+            'color': panel.modifier('active') ? 'blue' : 'white'
         })
     }
 });
