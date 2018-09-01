@@ -162,7 +162,7 @@ polymorph(document.getElementById('someElement'), someConfigurationObject);
 
 #### Synergy Options
 
-The One-Nexus tools which work with DOM elements following the Synergy naming convention all attempt to share the same configuration by looking for a `window.Synergy` object. This object and the configuration values can be set manually, or by calling the `polymorph.init()` method (if you use other One-Nexus tools, this object may already exist).
+The One-Nexus tools which work with DOM elements that follow the Synergy naming convention all attempt to share the same configuration by looking for a `window.Synergy` object. This object and the configuration values can be set manually, or by calling the `polymorph.init()` method (if you use other One-Nexus tools, this object may already exist).
 
 ##### polymorph.init()
 
