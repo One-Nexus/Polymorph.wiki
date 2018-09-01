@@ -340,6 +340,22 @@ polymorph(element, (element, config, globals) => ({
 }), config, window.UI);
 ```
 
+###### Returning an Array
+
+You can return an array of style objects and sequentially apply each ruleset in the array:
+
+```jsx
+polymorph(element, element => ([
+    {
+        // some style rules...
+    },
+    someOtherRulesetUtility(element),
+    {
+        'color': 'red' // will take priority as it is last to be applied 
+    }
+]);
+```
+
 #### Style Root Module
 
 To style the root module (the DOM element matched by `element`), pass any valid CSS property and value to an Object:
