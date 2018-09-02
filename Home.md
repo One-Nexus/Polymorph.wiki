@@ -778,7 +778,7 @@ polymorph(document.getElementById('beta'), styles, config, globals, document.get
 > Determine if an HTML element has the specified modifier
 
 ```jsx
-polymorph.modifier(options = { element, modifier, modifierGlue, namespace })
+polymorph.modifier(element, modifier)
 ```
 
 <table class="table">
@@ -799,16 +799,6 @@ polymorph.modifier(options = { element, modifier, modifierGlue, namespace })
             <td><code>options.modifier</code></td>
             <td><code>String</code></td>
             <td>The modifier of interest</td>
-        </tr>
-        <tr>
-            <td><code>[options.modifierGlue]</code></td>
-            <td><code>String</code></td>
-            <td>The glue used to hold modifiers to modules/components (will override default)</td>
-        </tr>
-        <tr>
-            <td><code>[options.namespace]</code></td>
-            <td><code>String</code></td>
-            <td>The module namespace of the HTML element (will override default)</td>
         </tr>
     </tbody>
 </table>
