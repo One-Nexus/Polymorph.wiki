@@ -791,12 +791,12 @@ polymorph.modifier(element, modifier)
     </thead>
     <tbody>
         <tr>
-            <td><code>options.element</code></td>
+            <td><code>element</code></td>
             <td><code><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement">HTMLElement</a></code></td>
             <td>The HTML element of interest</td>
         </tr>
         <tr>
-            <td><code>options.modifier</code></td>
+            <td><code>modifier</code></td>
             <td><code>String</code></td>
             <td>The modifier of interest</td>
         </tr>
