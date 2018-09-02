@@ -154,9 +154,9 @@ npm install --save @onenexus/polymorph
 
 ### Setup
 
-* [Import `polymorph`](#TODO)
-* [Synergy Options](#TODO)
-* [Use with BEM](#TODO)
+* [Import `polymorph`](#import-polymorph)
+* [Synergy Options](#synergy-options)
+* [Use with BEM](#use-with-bem)
 
 #### Import `polymorph`
 
@@ -173,7 +173,7 @@ The One-Nexus tools which work with DOM elements that follow the Synergy naming 
 ##### polymorph.init()
 
 ```js
-polymorph.init({ componentGlue, modifierGlue })
+polymorph.init({ preset, componentGlue, modifierGlue })
 ```
 
 <table class="table">
@@ -186,6 +186,12 @@ polymorph.init({ componentGlue, modifierGlue })
         </tr>
     </thead>
     <tbody>
+        <tr>
+            <td><code>preset</code></td>
+            <td><code>String('Synergy|'BEM')</code></td>
+            <td><code>'Synergy'</code></td>
+            <td>Choose a preset for <code>componentGlue</code> and <code>modifierGlue</code></td>
+        </tr>
         <tr>
             <td><code>componentGlue</code></td>
             <td><code>String</code></td>
@@ -217,9 +223,15 @@ window.Synergy = { componentGlue: '__', modifierGlue: '--' };
 
 #### Use with BEM
 
-Setup Polymorph to work with DOM elements that use BEM syntax by calling the `init` method with the appropriate options:
+Setup Polymorph to work with DOM elements that use BEM syntax by calling the `init` method and passing 'BEM' as the value for the `preset` option:
 
 > In BEM, a `module` would be a `block` and a `component` would be an `element`
+
+```js
+polymorph.init({ preset: 'BEM' })
+```
+
+###### Alternatively
 
 ```js
 polymorph.init({ componentGlue: '__', modifierGlue: '--' })
@@ -498,7 +510,7 @@ polymorph(document.getElementById('alpha'), {
 </div>
 ```
 
-An alternative approach using [sQuery](#TODO) could be:
+An alternative approach using [sQuery](#use-with-squery) could be:
 
 ```jsx
 polymorph(document.getElementById('alpha'), {
@@ -554,7 +566,7 @@ polymorph(document.getElementById('alpha'), element => ({
 
 ###### Using sQuery
 
-> [Learn more about sQuery](#TODO)
+> [Learn more about sQuery](https://github.com/One-Nexus/sQuery/wiki)
 
 ```jsx
 polymorph(document.getElementById('alpha'), element => ({
@@ -631,7 +643,7 @@ polymorph(document.getElementById('alpha'), {
 
 ###### Using sQuery
 
-> [Learn More about sQuery](#TODO)
+> [Learn More about sQuery](https://github.com/One-Nexus/sQuery/wiki)
 
 ```jsx
 polymorph(document.getElementById('alpha'), {
@@ -643,9 +655,9 @@ polymorph(document.getElementById('alpha'), {
 
 #### Style Keywords
 
-* [Component/Sub-Component name](#TODO)
-* [`modifier(${modifierName})`](#TODO)
-* [`:hover`](#TODO)
+* [Component/Sub-Component name](#componentsub-component-name)
+* [`modifier(${modifierName})`](#modifiermodifiername)
+* [`:hover`](#hover)
 
 ##### Component/Sub-Component Name
 
