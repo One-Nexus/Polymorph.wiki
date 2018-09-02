@@ -82,7 +82,23 @@ document.querySelectorAll('.accordion').forEach(element => {
 });
 ```
 
-###### Using `sQuery`
+###### Using In-Built `modifier` Method
+
+> This ensures no class names are hard coded
+
+> [Learn more](#TODO) about the `modifier` method
+
+```jsx
+document.querySelectorAll('.accordion').forEach(element => {
+    polymorph(element, {
+        panel: panel => ({
+            'color': polymorph.modifier(panel, 'active') ? 'blue' : 'white'
+        })
+    }
+});
+```
+
+###### Using `sQuery` (Recommended)
 
 > [Learn more about sQuery](https://github.com/One-Nexus/sQuery/wiki)
 
@@ -161,7 +177,7 @@ npm install --save @onenexus/polymorph
 #### Import `polymorph`
 
 ```jsx
-import 'polymorph' from 'polymorph';
+import 'polymorph' from '@onenexus/polymorph';
 
 polymorph(document.getElementById('someElement'), someConfigurationObject);
 ```
@@ -754,7 +770,86 @@ polymorph(document.getElementById('beta'), styles, config, globals, document.get
 
 ## API
 
+* [.modifier()](#modifier)
 * [.repaint()](#repaint)
+
+### .modifier()
+
+> Determine if an HTML element has the specified modifier
+
+```jsx
+polymorph.modifier(options = { element, modifier, modifierGlue, namespace })
+```
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Param</th>
+            <th>Type</th>
+            <th>Info</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>options.element</code></td>
+            <td><code><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement">HTMLElement</a></code></td>
+            <td>The HTML element of interest</td>
+        </tr>
+        <tr>
+            <td><code>options.modifier</code></td>
+            <td><code>String</code></td>
+            <td>The modifier of interest</td>
+        </tr>
+        <tr>
+            <td><code>[options.modifierGlue]</code></td>
+            <td><code>String</code></td>
+            <td>The glue used to hold modifiers to modules/components (will override default)</td>
+        </tr>
+        <tr>
+            <td><code>[options.namespace]</code></td>
+            <td><code>String</code></td>
+            <td>The module namespace of the HTML element (will override default)</td>
+        </tr>
+    </tbody>
+</table>
+
+##### Example
+
+```html
+<div class="accordion">
+    <div class="accordion_panel">
+        <div class="accordion_title">foo</div>
+        <div class="accordion_content">bar</div>
+    </div>
+    <div class="accordion_panel-active">
+        <div class="accordion_title">fizz</div>
+        <div class="accordion_content">buzz</div>
+    </div>
+</div>
+```
+
+```jsx
+document.querySelectorAll('.accordion').forEach(element => {
+    polymorph(element, {
+        panel: panel => ({
+            'color': polymorph.modifier(panel, 'active') ? 'blue' : 'white'
+        })
+    }
+});
+```
+
+###### Result
+
+```html
+<div class="accordion">
+    <div class="accordion_panel" style="color: white;">
+        ...
+    </div>
+    <div class="accordion_panel-active" style="color: blue;">
+        ...
+    </div>
+</div>
+```
 
 ### .repaint()
 
