@@ -849,7 +849,7 @@ document.querySelectorAll('.accordion').forEach(element => {
 element.repaint()
 ```
 
-> This method is attached directly to the DOM element
+> This method is attached directly to the DOM element after the initial `polymorph` call
 
 This is useful for updating the styles after an event that modifiers the DOM, such as a click event which adds an `active` modifier to an element. In order to repaint the element, you should call the `repaint()` method in the same place you call the event handler.
 
