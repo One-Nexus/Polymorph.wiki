@@ -8,7 +8,7 @@
 
 * [Overview](#overview)
 * [Installation & Setup](#installation--setup)
-* [Synergy Modules/Components](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Synergy-Values#3-naming-convention)
+* [Synergy Modules/Components](#TODO)
 * [polymorph()](https://github.com/One-Nexus/Polymorph/wiki/Polymorph())
 * [API](#api)
 * [Use With sQuery](#use-with-squery)
@@ -91,7 +91,7 @@ document.querySelectorAll('.accordion').forEach(element => {
 
 > This ensures no class names are hard coded
 
-> [Learn more](#TODO) about the `modifier` method
+> [Learn more](#polymorphmodifier) about the `modifier` method
 
 ```jsx
 document.querySelectorAll('.accordion').forEach(element => {
@@ -346,7 +346,7 @@ sQuery('accordion', element => polymorph(element, {
 
 > [Lucid](https://github.com/One-Nexus/sQuery) is a set of higher-order React components for rendering Synergy modules
 
-Lucid and Polymorph were built in tandem as part of the [`Synergy` framework](#TODO), so go hand-in-hand together. If you are using Lucid, the easiest way to use Polymorph as the [`styleParser`](#TODO) function is to attach it to the `window.Synergy.styleParser` property:
+Lucid and Polymorph were built in tandem as part of the [`Synergy` framework](#TODO), so go hand-in-hand together. If you are using Lucid, the easiest way to use Polymorph as the [`styleParser`](https://github.com/One-Nexus/Lucid/wiki/Module#propsstyleparser) function is to attach it to the `window.Synergy.styleParser` property:
 
 ```js
 import { Module, Component } from '@onenexus/lucid';
