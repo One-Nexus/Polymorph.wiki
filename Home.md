@@ -8,7 +8,7 @@
 
 * [Overview](#overview)
 * [Installation & Setup](#installation--setup)
-* [Synergy Modules/Components](#TODO)
+* [Synergy Modules/Components](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Synergy-Values#3-naming-convention)
 * [polymorph()](https://github.com/One-Nexus/Polymorph/wiki/Polymorph())
 * [API](#api)
 * [Use With sQuery](#use-with-squery)
