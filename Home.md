@@ -10,7 +10,6 @@
 * [Installation & Setup](#installation--setup)
 * [polymorph()](#polymorph)
 * [API](#api)
-* [Events](#Events)
 * [Use With sQuery](#use-with-squery)
 
 ## Overview
@@ -854,27 +853,6 @@ document.querySelectorAll('.accordion_title').forEach(title => {
         document.getElementById('alpha').repaint();
         // or: event.target.closest('.accordion').repaint();
     });
-});
-```
-
-## Events
-
-* [stylesdidmount](#stylesdidmount)
-* [elementdidrepaint](#elementdidrepaint)
-
-### stylesdidmount
-
-```js
-element.addEventListener('stylesdidmount', event => {
-    // do something after element's styles are initially painted
-});
-```
-
-### elementdidrepaint
-
-```js
-element.addEventListener('elementdidrepaint', event => {
-    // do something after element has repainted
 });
 ```
 
