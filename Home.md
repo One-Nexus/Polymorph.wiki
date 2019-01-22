@@ -176,7 +176,7 @@ npm install --save @onenexus/polymorph
 
 ### Setup
 
-#### Import `polymorph`
+###### Import `polymorph`
 
 ```jsx
 import 'polymorph' from '@onenexus/polymorph';
