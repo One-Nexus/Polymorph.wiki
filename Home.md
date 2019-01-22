@@ -526,7 +526,7 @@ polymorph(document.getElementById('alpha'), {
         'border-radius': '4px'
     },
     'modifier(active)': {
-        'background-color': 'green'
+        'background': 'green'
     },
 });
 ```
