@@ -2,7 +2,7 @@
 [![Build Status](https://travis-ci.com/One-Nexus/Polymorph.svg?branch=master)](https://travis-ci.com/One-Nexus/Polymorph)
 [![codecov](https://codecov.io/gh/One-Nexus/Polymorph/branch/master/graph/badge.svg)](https://codecov.io/gh/One-Nexus/Polymorph)
 
-> Style DOM elements that follow the Synergy naming convention ([including BEM](#use-with-bem)) using JavaScript
+> A JavaScript tool for styling Synergy modules
 
 <img height="56px" src="http://www.onenexus.io/polymorph/images/polymorph-logo.png" />
 
