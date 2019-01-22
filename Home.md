@@ -174,7 +174,7 @@ import 'polymorph' from '@onenexus/polymorph';
 polymorph(document.getElementById('someElement'), someConfigurationObject);
 ```
 
-> Using BEM? Checkout the [https://github.com/One-Nexus/Polymorph/wiki/Working-With-BEM) page
+> Using BEM? Checkout the [Working With BEM](https://github.com/One-Nexus/Polymorph/wiki/Working-With-BEM) page
 
 ## API
 
