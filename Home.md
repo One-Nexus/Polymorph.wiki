@@ -166,6 +166,7 @@ sQuery('accordion', element => {
 
 * [Installation](#installation)
 * [Setup](#setup)
+* [Working with BEM](https://github.com/One-Nexus/Polymorph/wiki/Working-With-BEM)
 
 ### Installation
 
@@ -174,9 +175,6 @@ npm install --save @onenexus/polymorph
 ```
 
 ### Setup
-
-* [Import `polymorph`](#import-polymorph)
-* [Working with BEM](https://github.com/One-Nexus/Polymorph/wiki/Working-With-BEM)
 
 #### Import `polymorph`
 
