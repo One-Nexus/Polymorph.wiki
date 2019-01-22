@@ -12,6 +12,7 @@
 * [polymorph()](https://github.com/One-Nexus/Polymorph/wiki/Polymorph())
 * [API](#api)
 * [Use With sQuery](#use-with-squery)
+* [Use With Lucid](#use-with-lucid)
 
 ## Overview
 
@@ -34,7 +35,7 @@
 
 > [Learn more about Synergy modules](#TODO)
 
-###### Style the root module
+###### Style all `accordion` modules
 
 ```jsx
 document.querySelectorAll('.accordion').forEach(element => {
@@ -315,7 +316,7 @@ document.querySelectorAll('.accordion_title').forEach(title => {
 
 ## Use With sQuery
 
-> [sQuery](https://github.com/One-Nexus/sQuery) is a JavaScript library for interacting with DOM elements that follow the Synergy naming convention
+> [sQuery](https://github.com/One-Nexus/sQuery) is a JavaScript library for interacting with Synergy modules
 
 sQuery is perfect for interacting with `Polymorph`, and isn't included by default to keep bundle size down (as it isn't strictly required for functionality).
 
@@ -342,3 +343,22 @@ sQuery('accordion', element => polymorph(element, {
     })
 }));
 ```
+
+## Use With Lucid
+
+> [Lucid](https://github.com/One-Nexus/sQuery) is a set of higher-order React components for rendering Synergy modules
+
+Lucid and Polymorph were built in tandem as part of the [`Synergy` framework](#TODO), so go hand-in-hand together. If you are using Lucid, the easiest way to use Polymorph as the [`styleParser`](#TODO) function is to attach is to the `window.Synergy.styleParser` property:
+
+```js
+import { Module, Component } from '@onenexus/lucid';
+import Polymorph from '@onenexus/polymorph';
+
+window.Synergy = {
+    styleParser: Polymorph
+}
+
+// starting using Lucid components (Module, Component)...
+```
+
+> [Learn more about using Polymorph with Lucid](https://github.com/One-Nexus/Lucid/wiki/Module#propsstyleparser)
