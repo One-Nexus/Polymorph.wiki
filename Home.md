@@ -348,7 +348,7 @@ sQuery('accordion', element => polymorph(element, {
 
 > [Lucid](https://github.com/One-Nexus/sQuery) is a set of higher-order React components for rendering Synergy modules
 
-Lucid and Polymorph were built in tandem as part of the [`Synergy` framework](#TODO), so go hand-in-hand together. If you are using Lucid, the easiest way to use Polymorph as the [`styleParser`](#TODO) function is to attach is to the `window.Synergy.styleParser` property:
+Lucid and Polymorph were built in tandem as part of the [`Synergy` framework](#TODO), so go hand-in-hand together. If you are using Lucid, the easiest way to use Polymorph as the [`styleParser`](#TODO) function is to attach it to the `window.Synergy.styleParser` property:
 
 ```js
 import { Module, Component } from '@onenexus/lucid';
