@@ -1,5 +1,5 @@
 ```jsx
-polymorph(element, styles, config, globals, parentElement)
+polymorph(element, styles, config, globals)
 ```
 
 <table class="table">
