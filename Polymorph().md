@@ -544,7 +544,7 @@ polymorph(document.querySelector('.header'), {
 
 ###### Example
 
-```jsx
+```js
 const config = {
     colorPrimary: 'red',
     sizePrimary: '24px',
@@ -591,7 +591,7 @@ window.Synergy = {
 
 ###### Example
 
-```jsx
+```js
 window.UI.someUtility = element => {...};
 
 polymorph(element, (element, config, globals) => ({
