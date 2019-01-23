@@ -18,7 +18,7 @@ polymorph(element, styles, config, globals, parentElement)
         </tr>
         <tr>
             <td><a href="#styles"><code>styles</code></a></td>
-            <td><code>(Object|Function)</code></td>
+            <td><code>(Object|Function|Array)</code></td>
             <td>The style rules to apply to <code>element</code></td>
         </tr>
         <tr>
@@ -37,8 +37,8 @@ polymorph(element, styles, config, globals, parentElement)
 ## Styles
 
 * [`styles` as Object](#styles-as-object)
-* [`styles` as Array](#styles-as-array)
 * [`styles` as Function](#styles-as-function)
+* [`styles` as Array](#styles-as-array)
 * [Style Root Module](#style-root-module)
 * [Style Components](#style-components)
 * [Style Sub-Components](#style-sub-components)
