@@ -457,9 +457,9 @@ polymorph(element, {
 
 ```html
 <div class="group-button">
-    <div class="button>Button</div>
-    <div class="button>Button</div>
-    <div class="button>Button</div>
+    <div class="button">Button</div>
+    <div class="button">Button</div>
+    <div class="button">Button</div>
 </div>
 ```
 
