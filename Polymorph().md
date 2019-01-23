@@ -504,9 +504,9 @@ document.querySelectorAll('.button').forEach(button => {
 
 ```html
 <div class="group-button" style="display: flex;">
-    <div class="button>Button</div>
-    <div class="button>Button</div>
-    <div class="button>Button</div>
+    <div class="button">Button</div>
+    <div class="button">Button</div>
+    <div class="button">Button</div>
 </div>
 ```
 
