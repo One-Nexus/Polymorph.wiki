@@ -256,8 +256,27 @@ document.querySelectorAll('.accordion').forEach(element => {
 > Repaint the module by re-applying the style rules
 
 ```jsx
-element.repaint()
+element.repaint({ ...options })
 ```
+
+Available options:
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Option</th>
+            <th>Type</th>
+            <th>Info</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>clean</code></td>
+            <td><code>Boolean</code></td>
+            <td>Remove styles that were not added by polymorph</td>
+        </tr>
+    </tbody>
+</table>
 
 > This method is attached directly to the DOM element after the initial `polymorph` call
 
