@@ -16,6 +16,8 @@
 
 ## Overview
 
+Polymorph is used for styling DOM elements that follow the [Synergy naming convention](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Synergy-Values#3-naming-convention).
+
 > [Learn how to integrate with React components](#TODO)
 
 ###### Example Module Markup
