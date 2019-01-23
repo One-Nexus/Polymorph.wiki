@@ -410,16 +410,12 @@ polymorph(document.getElementById('alpha'), {
 ### Style Keywords
 
 * [Component/Sub-Component name](#componentsub-component-name)
-* [`modifier(${modifierName})`](#modifiermodifiername)
 * [`:hover`](#hover)
+* [`:focus`](#focus)
 
 #### Component/Sub-Component Name
 
 ...as documented by the [Style Components](#style-components) and [Style Sub-Components](#style-sub-components) sections.
-
-#### `modifier(${modifierName})`
-
-...as document by the [Style Elements With Applied Modifiers](#style-elements-with-applied-modifiers) section.
 
 #### `:hover`
 
@@ -432,6 +428,22 @@ polymorph(element, {
         
         ':hover': {
             'color': 'blue'
+        }
+    }
+});
+```
+
+#### `:focus`
+
+> Apply style properties when the element or a child component/sub-component is focused
+
+```jsx
+polymorph(element, {
+    someComponent: {
+        'outline': 'none',
+        
+        ':focus': {
+            'outline': '2px solid blue'
         }
     }
 });
