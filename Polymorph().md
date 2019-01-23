@@ -566,7 +566,7 @@ polymorph(element, (element, config) => ({
 
 > [Learn more about modules/components](#TODO)
 
-Polymorph requires a value for `modfierGlue` and `componentGlue`; these values can be set manually via configuration or retrieved dynamically.
+Polymorph requires a value for `modfierGlue` and `componentGlue`; these values can be set manually via configuration or retrieved dynamically (otherwise they will fallback to `-` and `_` respectively.
 
 #### Via Configuration
 
