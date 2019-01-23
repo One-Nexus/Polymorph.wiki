@@ -412,6 +412,8 @@ polymorph(document.getElementById('alpha'), {
 * [Component/Sub-Component name](#componentsub-component-name)
 * [`:hover`](#hover)
 * [`:focus`](#focus)
+* [`group`](#group)
+* [`wrapper`](#wrapper)
 
 #### Component/Sub-Component Name
 
@@ -437,7 +439,7 @@ polymorph(element, {
 
 > Apply style properties when the element or a child component/sub-component is focused
 
-```jsx
+```js
 polymorph(element, {
     someComponent: {
         'outline': 'none',
@@ -447,6 +449,64 @@ polymorph(element, {
         }
     }
 });
+```
+
+#### `group`
+
+> Style a parent `group` element
+
+```html
+<div class="group-button">
+    <div class="button>Button</div>
+    <div class="button>Button</div>
+    <div class="button>Button</div>
+</div>
+```
+
+```js
+document.querySelectorAll('.button').forEach(button => {
+    polymorph(button, {
+        group: {
+            'display': 'flex'
+        }
+    });
+});
+```
+
+###### Output
+
+```html
+<div class="group-button" style="display: flex;">
+    <div class="button>Button</div>
+    <div class="button>Button</div>
+    <div class="button>Button</div>
+</div>
+```
+
+#### `wrapper`
+
+> Style a parent `wrapper` element
+
+```html
+<div class="wrapper-header">
+    <div class="header>...</div>
+</div>
+```
+
+```js
+polymorph(document.querySelector('.header'), {
+    wrapper: {
+        'position': 'absolute'
+    }
+});
+```
+
+###### Output
+
+```html
+<div class="wrapper-header" style="position: absolute;">
+    <div class="header>...</div>
+</div>
 ```
 
 ## Config
