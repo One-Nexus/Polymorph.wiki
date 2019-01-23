@@ -369,7 +369,7 @@ window.Synergy = {
     styleParser: Polymorph
 }
 
-// starting using Lucid components (Module, Component)...
+// start using Lucid components (Module, Component)...
 ```
 
 > [Learn more about using Polymorph with Lucid](https://github.com/One-Nexus/Lucid/wiki/Module#propsstyleparser)
