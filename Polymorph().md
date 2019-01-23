@@ -39,7 +39,7 @@ polymorph(element, styles, config, globals, parentElement)
     </tbody>
 </table>
 
-### Styles
+## Styles
 
 * [`styles` as Object](#styles-as-object)
 * [`styles` as Function](#styles-as-function)
@@ -49,7 +49,7 @@ polymorph(element, styles, config, globals, parentElement)
 * [Style Elements with Applied Modifiers](#style-elements-with-applied-modifiers)
 * [Style Keywords](#style-keywords)
 
-#### `styles` as Object
+### `styles` as Object
 
 For basic styling of modules and components you can pass an Object containing your desired stylistic properties.
 
@@ -76,7 +76,7 @@ polymorph(element, {
 });
 ```
 
-#### `styles` as Function
+### `styles` as Function
 
 You can pass the `styles` parameter as a Function that follows a specific signature, allowing you to pass configuration and add more flexibility.
 
@@ -133,7 +133,7 @@ polymorph(element, element => ([
 ]);
 ```
 
-#### Style Root Module
+### Style Root Module
 
 To style the root module (the DOM element matched by `element`), pass any valid CSS property and value to an Object:
 
@@ -153,7 +153,7 @@ polymorph(document.getElementById('alpha'), {
 <div id="alpha" style="color: red;"></div>
 ```
 
-#### Style Components
+### Style Components
 
 > [Learn more](#TODO) about Components
 
@@ -223,7 +223,7 @@ polymorph(document.getElementById('alpha'), {
 </div>
 ```
 
-#### Style Sub-Components
+### Style Sub-Components
 
 > Where possible, it is recommended to avoid using Sub-Components and stick to regular Components
 
@@ -285,12 +285,12 @@ polymorph(document.getElementById('alpha'), {
 });
 ```
 
-#### Style Elements with Applied Modifiers
+### Style Elements with Applied Modifiers
 
 * [Style a Module with Applied Modifiers](#style-a-module-with-applied-modifiers)
 * [Style a Component with Applied Modifiers](#style-a-component-with-applied-modifiers)
 
-##### Style a Module with Applied Modifiers
+#### Style a Module with Applied Modifiers
 
 ```html
 <div class="button-large-round-active" id="alpha"></div>
@@ -367,7 +367,7 @@ sQuery('button', button => {
 <div class="button-active" style="background: green; font-size: 14px;"></div>
 ```
 
-##### Style a Component with Applied Modifiers
+#### Style a Component with Applied Modifiers
 
 ###### Example
 
@@ -412,21 +412,21 @@ polymorph(document.getElementById('alpha'), {
 });
 ```
 
-#### Style Keywords
+### Style Keywords
 
 * [Component/Sub-Component name](#componentsub-component-name)
 * [`modifier(${modifierName})`](#modifiermodifiername)
 * [`:hover`](#hover)
 
-##### Component/Sub-Component Name
+#### Component/Sub-Component Name
 
 ...as documented by the [Style Components](#style-components) and [Style Sub-Components](#style-sub-components) sections.
 
-##### `modifier(${modifierName})`
+#### `modifier(${modifierName})`
 
 ...as document by the [Style Elements With Applied Modifiers](#style-elements-with-applied-modifiers) section.
 
-##### `:hover`
+#### `:hover`
 
 > Apply style properties when the element or a child component/sub-component is hovered
 
@@ -442,7 +442,7 @@ polymorph(element, {
 });
 ```
 
-### Config
+## Config
 
 [Pass a configuration Object to your styles](#expected-signature), allowing you to separate potentially configurable properties from your source code.
 
@@ -466,7 +466,7 @@ polymorph(element, (element, config) => ({
 }), config);
 ```
 
-### Globals
+## Globals
 
 [Pass a global Object to your styles](#expected-signature), allowing you to share common tools and utilities.
 
@@ -486,7 +486,7 @@ polymorph(element, (element, config, globals) => ({
 }), {}, window.UI);
 ```
 
-### ParentElement
+## ParentElement
 
 > Utilising this parameter is not recommended, it only exists for internal use
 
