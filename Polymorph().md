@@ -473,6 +473,8 @@ document.querySelectorAll('.button').forEach(button => {
 });
 ```
 
+> [This is useful when working with Lucid](https://github.com/One-Nexus/Lucid/wiki/Group)
+
 ###### Output
 
 ```html
@@ -500,6 +502,8 @@ polymorph(document.querySelector('.header'), {
     }
 });
 ```
+
+> [This is useful when working with Lucid](https://github.com/One-Nexus/Lucid/wiki/Wrapper)
 
 ###### Output
 
