@@ -562,6 +562,29 @@ polymorph(element, (element, config) => ({
 }), config);
 ```
 
+### Module/Component Glue
+
+> [Learn more about modules/components](#TODO)
+
+Polymorph requires a value for `modfierGlue` and `componentGlue`; these values can be set manually via configuration or retrieved dynamically.
+
+#### Via Configuration
+
+```js
+polymorph(element, styles, { componentGlue: '__', modifierGlue: '--' }); 
+```
+
+#### Dynamically
+
+By assigning the values to a global `window.Synergy` object, they will be picked up automatically by Lucid.
+
+```js
+window.Synergy = {
+    componentGlue: '__',
+    modifierGlue: '--'
+}
+```
+
 ## Globals
 
 [Pass a global Object to your styles](#expected-signature), allowing you to share common tools and utilities.
