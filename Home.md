@@ -16,7 +16,7 @@
 
 ## Overview
 
-> [Learn how to integrate with React components](https://github.com/One-Nexus/Lucid/wiki/Module#propsstyleparser)
+> [Learn how to integrate with React components](#TODO)
 
 ###### Example Module Markup
 
