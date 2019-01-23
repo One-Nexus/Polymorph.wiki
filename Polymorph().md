@@ -37,6 +37,7 @@ polymorph(element, styles, config, globals, parentElement)
 ## Styles
 
 * [`styles` as Object](#styles-as-object)
+* [`styles` as Array](#styles-as-array)
 * [`styles` as Function](#styles-as-function)
 * [Style Root Module](#style-root-module)
 * [Style Components](#style-components)
@@ -126,6 +127,30 @@ polymorph(element, element => ([
         'color': 'red' // will take priority as it is last to be applied 
     }
 ]);
+```
+
+
+### `styles` as Array
+
+You can pass an array of Objects/Functions/Arrys that Polymorph will sequentially execute.
+
+###### Example
+
+```jsx
+polymorph(element, [
+    {
+        ...
+    },
+
+    node => ({
+        ...
+    }),
+
+    [
+        {...},
+        node => ({...})
+    ]
+});
 ```
 
 ### Style Root Module
