@@ -142,13 +142,13 @@ polymorph(element, [
         ...
     },
 
-    node => ({
+    element => ({
         ...
     }),
 
     [
         {...},
-        node => ({...})
+        element => ({...})
     ]
 });
 ```
