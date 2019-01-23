@@ -31,11 +31,6 @@ polymorph(element, styles, config, globals, parentElement)
             <td><code>Object</code></td>
             <td>Global/theming properties</td>
         </tr>
-        <tr>
-            <td><a href="#parentElement"><code>[parentElement]</code></a></td>
-            <td><code><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement">HTMLElement</a></code></td>
-            <td>The parent module HTML element (if <code>element</code> is a component or sub-component)</td>
-        </tr>
     </tbody>
 </table>
 
@@ -484,29 +479,4 @@ polymorph(element, (element, config, globals) => ({
         'font-size': '12px'
     })
 }), {}, window.UI);
-```
-
-## ParentElement
-
-> Utilising this parameter is not recommended, it only exists for internal use
-
-If `element` is not the root Module DOM element (for example, it is a Component or Sub-Component), then you must pass the parent element's DOM node as this parameter.
-
-###### Example
-
-```html
-<div class="accordion" id="alpha">
-    <div class="accordion_panel">
-        <div class="accordion_title" id="beta">foo</div>
-        <div class="accordion_content">bar</div>
-    </div>
-    <div class="accordion_panel-active">
-        <div class="accordion_title">fizz</div>
-        <div class="accordion_content">buzz</div>
-    </div>
-</div>
-```
-
-```jsx
-polymorph(document.getElementById('beta'), styles, config, globals, document.getElementById('alpha'))
 ```
