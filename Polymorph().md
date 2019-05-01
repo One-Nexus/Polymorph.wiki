@@ -175,7 +175,7 @@ polymorph(document.getElementById('alpha'), {
 
 ### Style Components
 
-> [Learn more](#TODO) about Components
+> [Learn more](https://github.com/One-Nexus/Synergy/wiki/Modules,-Components-and-Modifiers#components) about Components
 
 To style a component, pass your desired CSS properties to an Object assigned to a key which corresponds to the Component name:
 
@@ -564,7 +564,7 @@ polymorph(element, (element, config) => ({
 
 ### Module/Component Glue
 
-> [Learn more about modules/components](#TODO)
+> [Learn more about modules/components](https://github.com/One-Nexus/Synergy/wiki/Modules,-Components-and-Modifiers)
 
 Polymorph requires a value for `modfierGlue` and `componentGlue`; these values can be set manually via configuration or retrieved dynamically (otherwise they will fallback to `-` and `_` respectively).
 

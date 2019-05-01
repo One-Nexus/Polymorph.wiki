@@ -8,7 +8,7 @@
 
 * [Overview](#overview)
 * [Installation & Setup](#installation--setup)
-* [Synergy Modules/Components](#TODO)
+* [Synergy Modules/Components](https://github.com/One-Nexus/Synergy/wiki/Modules,-Components-and-Modifiers)
 * [polymorph()](https://github.com/One-Nexus/Polymorph/wiki/Polymorph())
 * [API](#api)
 * [Use With sQuery](#use-with-squery)
@@ -35,7 +35,7 @@ Polymorph is used for styling DOM elements that follow the [Synergy naming conve
 </div>
 ```
 
-> [Learn more about Synergy modules](#TODO)
+> [Learn more about Synergy modules](https://github.com/One-Nexus/Synergy/wiki/Modules,-Components-and-Modifiers#modules)
 
 ###### Style all `accordion` modules
 
@@ -49,7 +49,7 @@ document.querySelectorAll('.accordion').forEach(element => {
 
 ###### Style `panel` components
 
-> [Learn more about Synergy Components](#TODO)
+> [Learn more about Synergy Components](https://github.com/One-Nexus/Synergy/wiki/Modules,-Components-and-Modifiers#components)
 
 ```jsx
 document.querySelectorAll('.accordion').forEach(element => {
@@ -256,31 +256,12 @@ document.querySelectorAll('.accordion').forEach(element => {
 > Repaint the module by re-applying the style rules
 
 ```jsx
-element.repaint({ ...options })
+element.repaint()
 ```
-
-Available options:
-
-<table class="table">
-    <thead>
-        <tr>
-            <th>Option</th>
-            <th>Type</th>
-            <th>Info</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td><code>clean</code></td>
-            <td><code>Boolean</code></td>
-            <td>Remove styles that were not added by polymorph</td>
-        </tr>
-    </tbody>
-</table>
 
 > This method is attached directly to the DOM element after the initial `polymorph` call
 
-This is useful for updating the styles after an event that modifiers the DOM, such as a click event which adds an `active` modifier to an element. In order to repaint the element, you should call the `repaint()` method in the same place you call the event handler.
+This is useful for updating the styles after an event that modifiers the DOM, such as a click event which adds an `active` modifier to an element. In order to repaint the element, you should call the `repaint()` method in the same place you handle the event.
 
 ###### Example
 
@@ -312,15 +293,27 @@ polymorph(document.getElementById('alpha'), {
 ```
 
 ```jsx
-document.querySelectorAll('.accordion_title').forEach(title => {
-    title.addEventListener('click', event => {
+document.querySelectorAll('.accordion').forEach(accordion => {
+    accordion.querySelectorAll('.accordion_panel').forEach(panel => {
+      panel.querySelector('.accordion_title').addEventListener('click', () => {
         // do event handling...
-        event.target.closest('.accordion_panel').classList.add('.accordion_panel-active');
-        ...
+        panel.classList.toggle('accordion_panel-active');
+        
+        // repaint the accordion panel
+        panel.repaint();
+      });
+    }
+});
+```
 
-        // repaint the element
-        document.getElementById('alpha').repaint();
-        // or: event.target.closest('.accordion').repaint();
+###### Using sQuery
+
+```jsx
+sQuery('accordion').getComponents('panel').forEach((PANEL, index) => {
+    sQuery(PANEL).getComponent('title').addEventListener('click', () => {
+        // the `repaint` method is called automatically
+        // when using the sQuery API
+        sQuery(PANEL).toggleModifier('visible');
     });
 });
 ```
@@ -357,9 +350,9 @@ sQuery('accordion', element => polymorph(element, {
 
 ## Use With Lucid
 
-> [Lucid](https://github.com/One-Nexus/sQuery) is a set of higher-order React components for rendering Synergy modules
+> [Lucid](https://github.com/One-Nexus/Lucid) is a set of higher-order React components for rendering Synergy modules
 
-Lucid and Polymorph were built in tandem as part of the [`Synergy` framework](#TODO), so go hand-in-hand together. If you are using Lucid, the easiest way to use Polymorph as the [`styleParser`](https://github.com/One-Nexus/Lucid/wiki/Module#propsstyleparser) function is to attach it to the `window.Synergy.styleParser` property:
+Lucid and Polymorph were built in tandem as part of the [`Synergy` framework](https://github.com/One-Nexus/Synergy), so go hand-in-hand together. If you are using Lucid, the easiest way to use Polymorph as the [`styleParser`](https://github.com/One-Nexus/Lucid/wiki/Module#propsstyleparser) function is to attach it to the `window.Synergy.styleParser` property:
 
 ```js
 import { Module, Component } from '@onenexus/lucid';
