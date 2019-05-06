@@ -47,9 +47,7 @@ const styles = {...};
 const MyComponent = () => {
   const myRef = React.createRef();
 
-  useEffect(() => {
-    polymorph(myRef.current, styles);
-  });
+  useEffect(() => polymorph(myRef.current, styles));
 
   return (
     <div className='accordion' ref={myRef}>
