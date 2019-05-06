@@ -1,4 +1,4 @@
-Polymorph is essentially a JavaScript tool for styling DOM elements, and React is essentially a JavaScript tool for rendering DOM elements. Thus, Polymorph can be used to style React Components so long as your React components render markup that follows the [Synergy naming convention (including BEM)](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Synergy-Values#synergy-naming-convention).
+Polymorph is essentially a JavaScript tool for styling DOM elements, and React is essentially a JavaScript tool for rendering DOM elements. Thus, Polymorph can be used to style React components so long as your React components render markup that follows the [Synergy naming convention (including BEM)](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Synergy-Values#synergy-naming-convention).
 
 The most simple way to conceptualise the Polymorph API is:
 
