@@ -2,7 +2,7 @@
 [![Build Status](https://travis-ci.com/One-Nexus/Polymorph.svg?branch=master)](https://travis-ci.com/One-Nexus/Polymorph)
 [![codecov](https://codecov.io/gh/One-Nexus/Polymorph/branch/master/graph/badge.svg)](https://codecov.io/gh/One-Nexus/Polymorph)
 
-> A JavaScript tool for styling Synergy modules
+> Style Synergy modules/BEM DOM elements using JavaScript
 
 <img height="56px" src="http://www.onenexus.io/polymorph/images/polymorph-logo.png" />
 
@@ -16,7 +16,7 @@
 
 ## Overview
 
-Polymorph is used for styling DOM elements that follow the [Synergy naming convention](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Synergy-Values#3-naming-convention).
+Polymorph is used for styling DOM elements that follow the [Synergy naming convention](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Synergy-Values#synergy-naming-convention).
 
 > [Learn how to integrate with React components](#TODO)
 

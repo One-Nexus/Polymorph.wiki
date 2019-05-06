@@ -576,7 +576,7 @@ polymorph(element, styles, { componentGlue: '__', modifierGlue: '--' });
 
 #### Dynamically
 
-By assigning the values to a global `window.Synergy` object, they will be picked up automatically by Lucid.
+By assigning the values to a global `window.Synergy` object, they will be picked up automatically by Polymorph.
 
 ```js
 window.Synergy = {
