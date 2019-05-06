@@ -13,7 +13,7 @@ polymorph(element, styles, {
 
 ###### Attaching to `window.Synergy`
 
-If you don't want to pass the values every time you call `polymorph`, you can instead attach the `modifierGlue` and `componentGlue` value to `window.Synergy`:
+If you don't want to pass the values every time you call `polymorph`, you can instead attach the `modifierGlue` and `componentGlue` value to `window.Synergy` before attempting to use Polymorph:
 
 ```jsx
 window.Synergy = window.Synergy || {};
