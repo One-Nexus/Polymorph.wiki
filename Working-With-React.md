@@ -63,7 +63,7 @@ const MyComponent = () => {
 const styles = {...};
 
 const MyComponent = () => (
-  <div className='accordion' ref={node => polymorph(node, styles);}>
+  <div className='accordion' ref={node => polymorph(node, styles)}>
     ...
   </div>
 )
