@@ -10,9 +10,9 @@ polymorph(Element, styles);
 
 Examples:
 
-* [Class Component with ComponentDidMount](#TODO)
-* [Function Component with UseEffect Hook](#TODO)
-* [Function Component Using `ref` Attribute](#TODO)
+* [Class Component with ComponentDidMount](#class-component-with-componentdidmount)
+* [Function Component with UseEffect Hook](#function-component-with-useeffect-hook)
+* [Function Component Using `ref` Attribute](#function-component-using-ref-attribute)
 
 #### Class Component with ComponentDidMount
 

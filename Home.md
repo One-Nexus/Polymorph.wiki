@@ -18,7 +18,7 @@
 
 Polymorph is used for styling DOM elements that follow the [Synergy naming convention](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Synergy-Values#synergy-naming-convention).
 
-> [Learn how to integrate with React components](#TODO)
+> [Learn how to integrate with React components](https://github.com/One-Nexus/Polymorph/wiki/Working-With-React)
 
 ###### Example Module Markup
 
