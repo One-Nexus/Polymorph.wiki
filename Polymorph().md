@@ -43,6 +43,7 @@ polymorph(element, styles, config, globals)
 * [Style Components](#style-components)
 * [Style Sub-Components](#style-sub-components)
 * [Style Elements with Applied Modifiers](#style-elements-with-applied-modifiers)
+* [Style Reference Element](#style-reference-element)
 * [Style Keywords](#style-keywords)
 
 ### `styles` as Object
@@ -431,6 +432,22 @@ polymorph(document.getElementById('alpha'), {
     })
 });
 ```
+
+### Style Reference Element
+
+It's possible to apply styles to a reference element:
+
+```js
+const someReferenceElement = document.getElementById('someElement');
+
+const styles = {
+    'someIdentifier': [someReferenceElement, {
+        // some styles
+    }]
+}
+```
+
+The value `someIdentifier`, whilst never used by Synergy, should be unique and not conflict with any existing component name, for example.
 
 ### Style Keywords
 
