@@ -43,6 +43,7 @@ polymorph(element, styles, config, globals)
 * [Style Components](#style-components)
 * [Style Sub-Components](#style-sub-components)
 * [Style Elements with Applied Modifiers](#style-elements-with-applied-modifiers)
+* [Style Elements when Condition is Met](#style-elements-when-condition-is-met)
 * [Style Reference Element](#style-reference-element)
 * [Style Keywords](#style-keywords)
 
@@ -137,15 +138,22 @@ You can pass an array of Objects/Functions/Arrys that Polymorph will sequentiall
 
 ###### Example
 
+> You can also pass an array of properties for components/sub-components
+
 ```jsx
 polymorph(element, [
     {
         ...
     },
 
-    element => ({
-        ...
-    }),
+    element => ([
+        {
+            ...
+        },
+        {
+            ...
+        }
+    ]),
 
     [
         {...},
@@ -405,7 +413,7 @@ polymorph(document.getElementById('alpha'), {
         'color': 'blue',
 
         'modifier(active)': {
-            'color': 'red
+            'color': 'red'
         }
     }
 });
@@ -428,26 +436,92 @@ polymorph(document.getElementById('alpha'), {
 ```jsx
 polymorph(document.getElementById('alpha'), {
     panel: panel => ({
-        'color': panel.modifier('active') ? 'red' : 'blue'
+        'color': panel.is('active') ? 'red' : 'blue'
     })
 });
+```
+
+###### Alternatively
+
+```jsx
+polymorph(document.getElementById('alpha'), {
+    panel: panel => ([
+        {
+            styles: {
+                'color': 'blue'
+            }
+        },
+        {
+            condition: () => panel.is('active'),
+            styles: {
+                'color': 'red'
+            }
+        }
+    ])
+});
+```
+
+### Style Elements when Condition is Met
+
+It's possible to apply styles to an element when a certain condition is met (if you only need to apply styles when an element has an applied modifier, see the [Style Elements with Applied Modifiers](#style-elements-with-applied-modifiers) section).
+
+* The condition should be a function that returns a boolean (unless the function returns a `truthy` value, the styles will not be applied) and assigned to the `condition` key
+* Styles should be assigned to the `styles` key
+
+```js
+const styles = {
+    someComponent: {
+        condition: () => window.someGlobalCondition,
+        styles: {
+            // some styles
+        }
+    }
+}
+```
+
+The above styles will only be applied if `window.someGlobalCondition` is a `truthy` value.
+
+#### Shorthand Syntax
+
+```js
+const styles = {
+    someComponent: [() => window.someGlobalCondition, {
+        // some styles
+    }]
+}
 ```
 
 ### Style Reference Element
 
 It's possible to apply styles to a reference element:
 
+* Reference element should be assigned to the `element` key
+* Styles should be assigned to the `styles` key
+
 ```js
 const someReferenceElement = document.getElementById('someElement');
 
 const styles = {
-    'someIdentifier': [someReferenceElement, {
+    someIdentifier: {
+        element: someReferenceElement,
+        styles: {
+            // some styles
+        }
+    }
+}
+```
+
+#### Shorthand Syntax
+
+```js
+const someReferenceElement = document.getElementById('someElement');
+
+const styles = {
+    someIdentifier: [someReferenceElement, {
         // some styles
     }]
 }
 ```
-
-The value `someIdentifier`, whilst never used by Synergy, should be unique and not conflict with any existing component name, for example.
 
 ### Style Keywords
 

@@ -14,7 +14,7 @@ Examples:
 * [Function Component with UseEffect Hook](#function-component-with-useeffect-hook)
 * [Function Component Using `ref` Attribute](#function-component-using-ref-attribute)
 
-#### Class Component with ComponentDidMount
+#### Class Component with ComponentDidMount/ComponentDidUpdate
 
 ```jsx
 const styles = {...};
@@ -27,6 +27,10 @@ class MyComponent extends React.Component {
 
   componentDidMount() {
     polymorph(this.myRef.current, styles);
+  }
+
+  componentDidUpdate() {
+    this.myRef.current.repaint();
   }
 
   render() {
@@ -47,7 +51,11 @@ const styles = {...};
 const MyComponent = () => {
   const myRef = React.createRef();
 
-  useEffect(() => polymorph(myRef.current, styles));
+  useEffect(() => {
+    polymorph(myRef.current, styles);
+      
+    myRef.current.repaint && myRef.current.repaint();
+  });
 
   return (
     <div className='accordion' ref={myRef}>
@@ -55,18 +63,6 @@ const MyComponent = () => {
     </div>
   );
 }
-```
-
-#### Function Component Using `ref` Attribute
-
-```jsx
-const styles = {...};
-
-const MyComponent = () => (
-  <div className='accordion' ref={node => polymorph(node, styles)}>
-    ...
-  </div>
-)
 ```
 
 ## Using Lucid To Render BEM DOM Elements
